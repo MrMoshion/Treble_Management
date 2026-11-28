@@ -1,0 +1,449 @@
+<title>Treble schetsronde</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,500;1,300&display=swap">
+<style>
+/* Casepagina op wit canvas: grote titel, korte inleiding, beeld op volle breedte, lopende tekst. Eén licht thema, bewust. */
+:root{
+  --bg:#ffffff; --ink:#262626; --text:#111111; --soft:#6b6b68;
+  --plane:#f1f1ef; --plane2:#e4e4e1; --dark:#262626; --onDark:#f4f4f2;
+  --font:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --h:44px; --t:24px; --s:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;font-size:var(--t);line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1180px;margin:0 auto;padding-block:72px 96px;display:flex;flex-direction:column;gap:120px}
+h1,h2{font-size:var(--h);font-weight:300;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:var(--t);font-weight:500;margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0;max-width:34em}
+em{font-style:italic}
+.small{font-size:var(--s);color:var(--soft)}
+section{display:flex;flex-direction:column;gap:36px}
+.stack{display:flex;flex-direction:column;gap:14px}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+figcaption{font-size:var(--s);color:var(--soft);max-width:40em}
+img{display:block;max-width:100%}
+.full img{width:100%;height:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 32px}
+.two>*,.three>*{min-width:0}
+.two ul.plain{font-size:var(--s)}
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:40em}
+.ref img{background:var(--plane);aspect-ratio:16/11;object-fit:cover;object-position:top;width:100%}
+
+/* schetsen */
+.sketch{display:flex;flex-direction:column;gap:14px}
+.sketch .q,.sketch .r{font-size:var(--s);max-width:30em}
+.sketch .q{color:var(--soft)}
+.sketch.dies{opacity:.55}
+.verdict{font-weight:500}
+
+/* grove beeldschetsen: frames als vlak, geen lijnen */
+.frame{background:var(--plane);border-radius:6px;overflow:hidden;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
+.bar img{height:22px;width:auto}
+.wire{font-family:var(--font)}
+
+/* A: inhoudsopgave */
+.index{display:grid;grid-template-columns:1.1fr 1fr;gap:0;min-height:460px}
+.index ol{list-style:none;margin:0;padding:24px 18px 28px;display:flex;flex-direction:column;gap:2px;counter-reset:n}
+.index li{font-size:clamp(26px,3.4vw,40px);line-height:1.12;cursor:default;color:#9a9a96;transition:color .2s}
+.index li span{font-size:14px;vertical-align:top;margin-right:10px;color:#9a9a96}
+.index li.on,.index li:hover{color:var(--ink)}
+.index .pic{background:var(--plane2);position:relative}
+.index .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.index .pic .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:var(--soft)}
+@media (max-width:640px){.index{grid-template-columns:1fr}.index .pic{aspect-ratio:4/3}}
+
+/* A: speler */
+.player{display:flex;align-items:center;gap:16px;background:var(--dark);color:var(--onDark);padding:14px 18px;font-size:16px;flex-wrap:wrap}
+.player button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.player .pp{width:34px;height:34px;border-radius:50%;background:var(--onDark);color:var(--dark);display:grid;place-items:center;font-size:13px}
+.player .wave{flex:1 1 180px;height:28px;display:flex;align-items:center;gap:2px;min-width:0}
+.player .wave i{flex:1;background:#77776f;border-radius:1px}
+.player .wave i.p{background:var(--onDark)}
+.player .book{background:var(--onDark);color:var(--dark);border-radius:999px;padding:8px 16px;font-weight:500}
+.player button:focus-visible,.cta:focus-visible,.seg button:focus-visible{outline:2px solid #8fb3ff;outline-offset:2px}
+
+/* A: contactvel */
+.sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:18px;background:var(--plane)}
+.sheet img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:640px){.sheet{grid-template-columns:repeat(4,1fr)}}
+
+/* A: brief */
+.letter{background:var(--plane);padding:28px;display:flex;flex-direction:column;gap:18px;font-size:22px;line-height:1.6}
+.letter .f{display:inline-block;min-width:7em;border-bottom:1.5px solid #bdbdb8;color:var(--soft);padding:0 4px}
+.cta{align-self:flex-start;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:500;border:0;font-family:var(--font)}
+
+/* B: lens */
+.lens{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;cursor:none;touch-action:pan-y}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens .base{filter:grayscale(1) brightness(.32) blur(2px)}
+.lens .top{clip-path:circle(var(--r,110px) at var(--x,62%) var(--y,46%));transition:clip-path .08s linear}
+.lens .name{position:absolute;left:18px;bottom:16px;color:#fff;font-size:clamp(22px,3vw,34px)}
+.lens .mark{position:absolute;inset:auto;right:18px;top:16px;width:34px;height:34px;filter:invert(1)}
+
+/* B: on/off */
+.seg{display:inline-flex;background:var(--plane2);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:inherit;font-size:16px;border:0;background:none;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.onoff{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.onoff>div{min-width:0}
+.onoff .img{position:relative;background:#000}
+.onoff .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.onoff .txt{padding:26px;display:flex;flex-direction:column;gap:14px;font-size:17px}
+.onoff .txt b{font-weight:500;font-size:28px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+@media (max-width:640px){.onoff{grid-template-columns:1fr}.onoff .img{aspect-ratio:4/5}}
+
+/* B: lijst die klinkt */
+.hear{background:var(--dark);color:var(--onDark);padding:26px;display:grid;grid-template-columns:1fr auto;gap:24px;min-height:380px}
+.hear ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.hear li{font-size:clamp(24px,3vw,36px);color:#7c7c76;cursor:default;display:flex;align-items:center;gap:14px}
+.hear li.on{color:var(--onDark)}
+.hear li .eq{display:inline-flex;gap:2px;height:18px;align-items:flex-end;visibility:hidden}
+.hear li.on .eq{visibility:visible}
+.hear .eq i{width:3px;background:var(--onDark);animation:eq 0.9s ease-in-out infinite}
+.hear .eq i:nth-child(2){animation-delay:-.3s}.hear .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.hear .note{font-size:15px;color:#a5a59e;align-self:end;max-width:14em}
+@media (prefers-reduced-motion:reduce){.hear .eq i{animation:none;height:12px}.lens .top{transition:none}}
+
+/* B: datum eerst */
+.date{background:var(--plane);padding:26px;display:flex;flex-direction:column;gap:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px;font-size:15px;font-variant-numeric:tabular-nums}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.cal .sel{background:var(--ink);color:#fff}
+.cal .h{color:var(--soft);aspect-ratio:auto}
+
+.foot{font-size:var(--s);color:var(--soft);display:flex;flex-direction:column;gap:8px;max-width:46em}
+.logo-row{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:stretch}
+.logo-row>div{background:var(--plane);padding:32px;display:grid;place-items:center;border-radius:6px}
+.logo-row .inv{background:var(--dark)}
+.logo-row .inv img{filter:invert(1)}
+@media (max-width:640px){.logo-row{grid-template-columns:1fr}}
+</style>
+
+<main>
+
+<header class="stack">
+  <h1>Treble Management<br>een schetsronde voor de website</h1>
+  <p>Twee voorstellen, elk opgebouwd uit losse ideeën die we onder druk zetten. Sommige groeien, sommige veranderen en een paar sterven. Alles is nog grof: het gaat om de richting, niet om de vorm.</p>
+</header>
+
+<section>
+  <h2>Waar Treble staat</h2>
+  <div class="two">
+    <div class="stack">
+      <h3>Wat er al goed is</h3>
+      <ul class="plain">
+        <li>Het rooster wordt consequent in zwart-wit gefotografeerd, dat is een herkenbaar archief.</li>
+        <li>Het logo met twee cirkels die elkaar overlappen draagt een echt idee.</li>
+        <li>Acht artiesten is een klein, gekozen rooster: er is ruimte voor elke artiest.</li>
+        <li>Treble zegt iets eigens: <em>on and off the stage</em>, persoonlijke groei, echtheid.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Waar de site nu tegenaan loopt</h3>
+      <ul class="plain">
+        <li>De letter is standaard en er is weinig contrast.</li>
+        <li>De foto's komen klein, groen gekleurd en traag in beeld.</li>
+        <li>De SoundCloud staat er als los blok in.</li>
+        <li>Boeken is een standaardformulier van ruim twintig velden.</li>
+        <li>Er is geen duidelijke vervolgstap, en de pagina's lopen niet in elkaar over.</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="full">
+    <img src="img/ref_treble_full.jpg" alt="De huidige homepage van Treble Management" loading="lazy" width="1100" height="1540">
+    <figcaption>De huidige homepage. Op de homepage staat de sectie over de artiesten leeg ("No items found."), het e-mailadres wisselt per pagina tussen .nl en .com, en in het contactformulier staat "Messsage".</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Wat anderen doen</h2>
+  <div class="three">
+    <figure class="ref">
+      <img src="img/ref_meanwhile_fold.jpg" alt="Homepage van Meanwhile" loading="lazy">
+      <figcaption><em>Meanwhile</em>. Rustig, foto's zweven los over de pagina en de naam verschijnt erbij. Het grijs op grijs maakt de tekst slecht leesbaar.</figcaption>
+    </figure>
+    <figure class="ref">
+      <img src="img/ref_meanwhile_artist_fold.jpg" alt="Artiestpagina van Meanwhile" loading="lazy">
+      <figcaption>De artiestpagina van Meanwhile: één beeld, een korte tekst, links als woorden en één knop. Daaronder het hele rooster als lijst.</figcaption>
+    </figure>
+    <figure class="ref">
+      <img src="img/ref_peoples_fold.jpg" alt="Homepage van Peoples Agency" loading="lazy">
+      <figcaption><em>Peoples Agency</em> opent met één zin: "People first. Music always." Daarna volgt hetzelfde raster met kaartjes dat Treble nu heeft.</figcaption>
+    </figure>
+    <figure class="ref">
+      <img src="img/ref_peoples_artist_full.jpg" alt="Artiestpagina van Peoples Agency" loading="lazy">
+      <figcaption>Bij Peoples Agency vult de foto het hele scherm. Het kopje voor media staat leeg, en boeken zit verstopt in het menu.</figcaption>
+    </figure>
+    <figure class="ref">
+      <img src="img/ref_treble_artist_full.jpg" alt="Artiestpagina van Treble" loading="lazy">
+      <figcaption>Treble nu: een wit kader op zwart, de bio als één lang blok en drie gelijke knoppen.</figcaption>
+    </figure>
+    <div class="stack">
+      <h3>Wat ik daaruit haal</h3>
+      <p class="small">Geen van de drie laat je de muziek horen zonder de site te verlaten. Geen van de drie maakt boeken makkelijk. Dat is de ruimte voor Treble.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Het cliché dat we uitsluiten</h2>
+  <p>Een donkere site met een raster van portretkaartjes en de naam over de foto, een knop "Book now", een SoundCloud-blok en een video van een dansende menigte. Elk bureau zou dat maken, en Treble heeft het al. Beide voorstellen beginnen daarom ergens anders.</p>
+</section>
+
+<!-- VOORSTEL A -->
+<section>
+  <h2>Voorstel A<br><em>Het boek</em></h2>
+  <p>De site als monografie: elke artiest is een hoofdstuk, geen kaartje. Geleend van fotoboeken en uitgeverijen, waar het beeld de ruimte krijgt en de tekst rustig ernaast staat. Wit, veel ruimte, grote namen.</p>
+
+  <div class="frame">
+    <div class="bar"><img src="img/treble-logo-donker.svg" alt="Treble Management" width="66" height="22"><span>Artiesten · Over Treble · Boeken</span></div>
+    <div class="index" id="index">
+      <ol>
+        <li data-i="0"><span>01</span>Children of Valis</li>
+        <li data-i="1"><span>02</span>Dan Dusty</li>
+        <li data-i="2"><span>03</span>Hannecart</li>
+        <li data-i="3" class="on"><span>04</span>Jaimy</li>
+        <li data-i="4"><span>05</span>Lo Ds</li>
+        <li data-i="5"><span>06</span>Patrizio Scope</li>
+        <li data-i="6"><span>07</span>Tommy Chikara</li>
+        <li data-i="7"><span>08</span>Zino</li>
+      </ol>
+      <div class="pic"><img id="indexImg" src="img/epm1553.jpg" alt="Portret uit de fotoserie" width="1120" height="1400"></div>
+    </div>
+    <div class="player" id="playerA">
+      <button class="pp" id="ppA" aria-label="Afspelen">▶</button>
+      <span>Children of Valis, live bij VBX</span>
+      <div class="wave" id="waveA" aria-hidden="true"></div>
+      <span class="small" style="color:#a5a59e">12:40 / 58:10</span>
+      <button class="book">Boek Children of Valis</button>
+    </div>
+  </div>
+  <p class="small">Grove beeldschets. Ga met de muis over de namen. De speler onderaan blijft staan terwijl je door de site bladert.</p>
+
+  <div class="three">
+    <div class="sketch">
+      <h3>A1. Elke artiest is een hoofdstuk, geen kaartje.</h3>
+      <p class="q">Wordt dat niet traag als het rooster groeit?</p>
+      <p class="r"><span class="verdict">Groeit.</span> Acht tot vijftien artiesten is precies een boek. De homepage wordt de inhoudsopgave.</p>
+    </div>
+    <div class="sketch">
+      <h3>A2. De inhoudsopgave is de homepage: grote namen, het beeld verschijnt bij de naam.</h3>
+      <p class="q">Ziet een bezoeker op de telefoon dan geen beeld?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Op de telefoon schuift bij het scrollen per naam een foto mee.</p>
+    </div>
+    <div class="sketch">
+      <h3>A3. Het contactvel als navigatie door de fotoserie.</h3>
+      <p class="q">Is dat voor de booker of voor de fotograaf?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Het contactvel komt op de artiestpagina, en elk beeld is in hoge resolutie te downloaden als persmateriaal.</p>
+    </div>
+    <div class="sketch">
+      <h3>A4. Eén speler voor de hele site, als de colofonregel van het boek.</h3>
+      <p class="q">Kan een eigen speler SoundCloud gebruiken zonder hun blok te tonen?</p>
+      <p class="r"><span class="verdict">Groeit, nog te controleren.</span> De muziek loopt door terwijl je bladert, en de knop "Boek" staat er altijd naast.</p>
+    </div>
+    <div class="sketch">
+      <h3>A5. Boeken is een brief van drie zinnen in plaats van een formulier.</h3>
+      <p class="q">Mist Romano dan gegevens die hij nodig heeft?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Zes vragen zijn verplicht, de rest mag later. Na het versturen weet de promotor wanneer hij antwoord krijgt.</p>
+    </div>
+    <div class="sketch dies">
+      <h3>A6. Bladeren met een animatie alsof je een echte pagina omslaat.</h3>
+      <p class="q">Helpt dat een booker die snel een datum wil vastleggen?</p>
+      <p class="r"><span class="verdict">Sterft.</span> Het is een trucje dat traag voelt op de telefoon.</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="sheet">
+      <img src="img/t_epm1523.jpg" alt=""><img src="img/t_epm1549.jpg" alt=""><img src="img/t_epm1550.jpg" alt=""><img src="img/t_epm1553.jpg" alt="">
+      <img src="img/t_epm1606.jpg" alt=""><img src="img/t_epm1632.jpg" alt=""><img src="img/t_epm1681.jpg" alt=""><img src="img/t_epm1711.jpg" alt="">
+      <img src="img/t_epm1832.jpg" alt=""><img src="img/t_epm1834.jpg" alt=""><img src="img/t_epm1836.jpg" alt=""><img src="img/t_epm1845.jpg" alt="">
+      <img src="img/t_epm1846.jpg" alt=""><img src="img/t_epm1851.jpg" alt=""><img src="img/t_epm1852.jpg" alt=""><img src="img/t_epm1855.jpg" alt="">
+    </div>
+    <figcaption>A3 met jouw serie: het contactvel op de artiestpagina.</figcaption>
+  </figure>
+
+  <div class="letter" aria-label="Schets van het boekingsformulier als brief">
+    <div>Ik wil <span class="f">Patrizio Scope</span> boeken op <span class="f">za 14 maart</span> voor <span class="f">een feest bij ons</span> in <span class="f">Rotterdam</span>.</div>
+    <div>Het bod is <span class="f">€ …</span> voor een set van <span class="f">2 uur</span>.</div>
+    <div>Je bereikt mij via <span class="f">naam</span>, <span class="f">e-mail</span>.</div>
+    <button class="cta" type="button">Verstuur de aanvraag</button>
+  </div>
+  <p class="small">A5 als schets. Je ziet wat er gevraagd wordt, en je bent in een halve minuut klaar.</p>
+</section>
+
+<!-- VOORSTEL B -->
+<section>
+  <h2>Voorstel B<br><em>De overlap</em></h2>
+  <p>Het idee komt uit het logo: twee cirkels die elkaar raken. De artiest en Treble, het podium en het leven ernaast. De plek waar ze overlappen wordt het werkende deel van de site. Geleend van film, waar een lichtbundel bepaalt wat je ziet, en van de DJ-booth, waar je eerst hoort en dan pas kijkt. Deze richting gaat bewust verder dan nodig.</p>
+
+  <div class="lens frame" id="lens" aria-label="Interactieve schets: een lichtcirkel volgt de cursor over de foto">
+    <img class="base" src="img/epm1836.jpg" alt="" width="1400" height="1050">
+    <img class="top" src="img/epm1836.jpg" alt="Portret uit de fotoserie" width="1400" height="1050">
+    <img class="mark" src="img/treble-beeldmerk.svg" alt="" width="34" height="34">
+    <div class="name">Artiestnaam</div>
+  </div>
+  <p class="small">Werkende schets van B1. Beweeg de muis over het beeld, of tik op de telefoon.</p>
+
+  <div class="three">
+    <div class="sketch">
+      <h3>B1. De cursor is de kleine cirkel van het logo. Waar hij komt, gaat het licht aan.</h3>
+      <p class="q">Is dat niet gewoon een trucje?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Alleen bij de eerste kennismaking op de homepage. Daarna doet het effect een stap terug.</p>
+    </div>
+    <div class="sketch">
+      <h3>B2. Je hoort het rooster voordat je het ziet.</h3>
+      <p class="q">Browsers spelen geen geluid af zonder klik. Werkt het dan nog?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Na één klik op "geluid aan" speelt elke naam een fragment van vijftien seconden. Dit is de ongemakkelijke richting.</p>
+    </div>
+    <div class="sketch">
+      <h3>B3. Elke artiestpagina heeft twee kanten: op het podium en ernaast.</h3>
+      <p class="q">Zit een booker te wachten op het verhaal naast het podium?</p>
+      <p class="r"><span class="verdict">Groeit.</span> Het is precies waar Treble zich mee onderscheidt. De booker krijgt eerst het podium te zien.</p>
+    </div>
+    <div class="sketch">
+      <h3>B4. De overlap van de twee cirkels is de knop om te boeken.</h3>
+      <p class="q">Herkent iemand een lens als knop?</p>
+      <p class="r"><span class="verdict">Sterft als knop.</span> De beweging blijft over: na een aanvraag schuiven de cirkels over elkaar.</p>
+    </div>
+    <div class="sketch">
+      <h3>B5. Boeken begint met een datum, niet met je gegevens.</h3>
+      <p class="q">Wil Treble de agenda's van artiesten openbaar maken?</p>
+      <p class="r"><span class="verdict">Verandert.</span> Je kiest een datum en Treble bevestigt. Er komt geen openbare agenda.</p>
+    </div>
+    <div class="sketch dies">
+      <h3>B6. Elke artiest krijgt een eigen kleur.</h3>
+      <p class="q">Past dat bij een archief dat helemaal zwart-wit is?</p>
+      <p class="r"><span class="verdict">Sterft.</span> Zwart-wit is het systeem, en kleur zou de foto's verzwakken.</p>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="hear" id="hear">
+      <ul>
+        <li><span>Children of Valis</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Dan Dusty</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Hannecart</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li class="on"><span>Jaimy</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Lo Ds</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Patrizio Scope</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Tommy Chikara</span><span class="eq"><i></i><i></i><i></i></span></li>
+        <li><span>Zino</span><span class="eq"><i></i><i></i><i></i></span></li>
+      </ul>
+      <div class="note">Geluid aan. Ga over een naam en je hoort vijftien seconden uit een set.</div>
+    </div>
+  </div>
+  <p class="small">B2 als schets, zonder echt geluid.</p>
+
+  <div class="frame">
+    <div class="bar"><img src="img/treble-logo-donker.svg" alt="Treble Management" width="66" height="22">
+      <div class="seg" role="group" aria-label="Kant van de artiest">
+        <button type="button" id="segOn" aria-pressed="true">Op het podium</button>
+        <button type="button" id="segOff" aria-pressed="false">Ernaast</button>
+      </div>
+    </div>
+    <div class="onoff">
+      <div class="img"><img id="ooA" src="img/epm1523.jpg" alt="Portret uit de fotoserie" width="1400" height="1000"><img id="ooB" src="img/epm1553.jpg" alt="" width="1120" height="1400" style="opacity:0"></div>
+      <div class="txt" id="ooTxt"></div>
+    </div>
+  </div>
+  <p class="small">B3 als schets. Schakel tussen de twee kanten.</p>
+
+  <div class="date">
+    <h3>Wanneer speelt Patrizio Scope bij jou?</h3>
+    <div class="cal" aria-hidden="true">
+      <span class="h">ma</span><span class="h">di</span><span class="h">wo</span><span class="h">do</span><span class="h">vr</span><span class="h">za</span><span class="h">zo</span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span>1</span>
+      <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+      <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="sel">14</span><span>15</span>
+    </div>
+    <button class="cta" type="button">Vraag 14 maart aan</button>
+  </div>
+  <p class="small">B5 als schets. De datum komt eerst, je gegevens daarna.</p>
+</section>
+
+<section>
+  <h2>Wat in beide voorstellen zit</h2>
+  <ul class="plain">
+    <li>Foto's in de juiste maat, die zacht in beeld komen tijdens het laden.</li>
+    <li>Eén eigen speler in plaats van het losse SoundCloud-blok.</li>
+    <li>Een boekingsaanvraag die in een halve minuut klaar is.</li>
+    <li>Op elke artiestpagina één duidelijke vervolgstap: boek deze artiest.</li>
+    <li>Een eigen letter die bij het logo past, met echt contrast.</li>
+    <li>Alles opgeruimd: lege secties, dode links, wisselende e-mailadressen.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Het logo als vector</h2>
+  <div class="logo-row">
+    <div><img src="img/treble-logo-donker.svg" alt="Treble Management logo als vector" width="500" height="168"></div>
+    <div class="inv"><img src="img/treble-beeldmerk.svg" alt="Beeldmerk van Treble als vector" style="height:140px;width:auto"></div>
+  </div>
+  <p class="small">De cirkels zijn opnieuw opgebouwd als zuivere cirkels, de letters zijn overgetrokken. De glans van het origineel is weggelaten: de overlap is nu een open vorm. Het bronbestand was 500 pixels breed, dus de letters zijn nog niet helemaal strak.</p>
+</section>
+
+<section>
+  <h2>Wat ik nu van je vraag</h2>
+  <p>Kies per voorstel welke schetsen je wilt houden, of combineer ze. Een logische mix is de rust van A met de speler en de twee kanten van B. Dat is jouw keuze, niet de mijne.</p>
+</section>
+
+<div class="foot">
+  <p>De teksten en namen komen van treble-management.nl, meanwhile.nl en peoplesagency.nl, bekeken op 28 november 2026.</p>
+  <p>Aanname: dat een eigen speler via SoundCloud mag en technisch kan, moet nog worden gecontroleerd. De datums, setlengtes en teksten in de schetsen zijn verzonnen voorbeelden. Jouw fotoserie staat als voorbeeld bij verschillende namen, maar is van één artiest.</p>
+  <p>De interactieve roster van PointCollective, die vaak als voorbeeld wordt genoemd, laadde niet. Die heb ik niet bekeken.</p>
+</div>
+
+</main>
+
+<script>
+(function(){
+  // A2: inhoudsopgave
+  const pics=[null,null,null,'img/epm1553.jpg',null,'img/epm1681.jpg',null,'img/epm1606.jpg'];
+  const idx=document.getElementById('index'), pic=idx.querySelector('.pic');
+  function show(i){
+    idx.querySelectorAll('li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));
+    pic.innerHTML='';
+    if(pics[i]){const im=new Image();im.src=pics[i];im.alt='Portret uit de fotoserie';pic.appendChild(im);}
+    else{const d=document.createElement('div');d.className='ph';d.textContent='Foto van '+idx.querySelector('[data-i="'+i+'"]').lastChild.textContent.trim();pic.appendChild(d);}
+  }
+  idx.querySelectorAll('li').forEach(l=>{l.addEventListener('mouseenter',()=>show(+l.dataset.i));l.addEventListener('click',()=>show(+l.dataset.i));});
+
+  // A4: speler
+  const wave=document.getElementById('waveA');let bars='';
+  for(let k=0;k<64;k++){const h=18+Math.round(70*Math.abs(Math.sin(k*.7)*Math.cos(k*.23)));bars+='<i style="height:'+h+'%" class="'+(k<14?'p':'')+'"></i>';}
+  wave.innerHTML=bars;
+  const pp=document.getElementById('ppA');let playing=false,pos=14,t=null;
+  pp.addEventListener('click',()=>{playing=!playing;pp.textContent=playing?'❚❚':'▶';pp.setAttribute('aria-label',playing?'Pauzeren':'Afspelen');
+    clearInterval(t);if(playing){t=setInterval(()=>{pos=(pos+1)%64;wave.querySelectorAll('i').forEach((b,k)=>b.classList.toggle('p',k<pos));},400);}});
+
+  // B1: lens
+  const lens=document.getElementById('lens');
+  function mv(x,y){const r=lens.getBoundingClientRect();lens.style.setProperty('--x',((x-r.left)/r.width*100)+'%');lens.style.setProperty('--y',((y-r.top)/r.height*100)+'%');}
+  lens.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));
+  lens.addEventListener('pointerdown',e=>mv(e.clientX,e.clientY));
+  function size(){lens.style.setProperty('--r',Math.max(70,lens.clientWidth*0.13)+'px');}
+  size();addEventListener('resize',size);
+
+  // B2: lijst die klinkt
+  const hear=document.getElementById('hear');
+  hear.querySelectorAll('li').forEach(l=>{const f=()=>{hear.querySelectorAll('li').forEach(x=>x.classList.remove('on'));l.classList.add('on');};l.addEventListener('mouseenter',f);l.addEventListener('click',f);});
+
+  // B3: twee kanten
+  const txt=document.getElementById('ooTxt'),a=document.getElementById('ooA'),b=document.getElementById('ooB');
+  const on='<b>Op het podium</b><div class="rows"><div><span>Genre</span><span>House, techno</span></div><div><span>Set</span><span>2 tot 4 uur</span></div><div><span>Gespeeld</span><span>VBX, Shelter</span></div><div><span>Volgende datum</span><span>Za 14 maart</span></div></div><button class="cta" type="button">Boek deze artiest</button>';
+  const off='<b>Ernaast</b><p style="font-size:17px">Wie is de artiest als de muziek uit is? Waar komt het geluid vandaan, wat wil de artiest nog leren, en wat doet Treble daarbij? Hier staat het verhaal, in de woorden van de artiest.</p><button class="cta" type="button">Lees het hele verhaal</button>';
+  const sOn=document.getElementById('segOn'),sOff=document.getElementById('segOff');
+  function side(isOn){txt.innerHTML=isOn?on:off;sOn.setAttribute('aria-pressed',isOn);sOff.setAttribute('aria-pressed',!isOn);a.style.opacity=isOn?1:0;b.style.opacity=isOn?0:1;}
+  sOn.addEventListener('click',()=>side(true));sOff.addEventListener('click',()=>side(false));side(true);
+})();
+</script>
