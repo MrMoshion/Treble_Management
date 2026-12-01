@@ -69,7 +69,8 @@ nav .book{font-weight:500}
 .tile img.in{opacity:1}
 
 .tile .nm{position:absolute;left:12px;bottom:10px;right:12px;color:var(--green-ink);font-size:clamp(14px,1.3vw,18px);font-weight:500;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;text-shadow:0 1px 10px rgba(16,26,22,.6)}
-.tile:hover .nm{opacity:1;transform:none}
+.tile:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.tile:hover .nm,.tile:focus-visible .nm{opacity:1;transform:none}
 .tile.playing .nm::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green-ink);margin-right:8px;vertical-align:1px}
 .comp .t0{grid-column:1/6;grid-row:1/5}
 .comp .t1{grid-column:6/8;grid-row:1/5}
@@ -390,11 +391,13 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
   const compList=order.map((name,k)=>{const r=R[idx(name)];
     if(k===0&&wide&&wide.name===name)return wide;
     return {name:name,img:r.img,lq:r.lq,focus:r.focus};});
-  compList.forEach((c,k)=>{const i=idx(c.name);const t=document.createElement('div');t.className='tile t'+k;t.dataset.lens='';t.setAttribute('role','img');
-    t.setAttribute('aria-label',c.name);
+  compList.forEach((c,k)=>{const i=idx(c.name);const t=document.createElement('div');t.className='tile t'+k;t.dataset.lens='';t.setAttribute('role','link');t.tabIndex=0;
+    t.setAttribute('aria-label','Read about '+c.name);
     const im=new Image();im.src=c.img;im.alt='';im.style.objectPosition=c.focus||'50% 30%';im.decoding='async';
     t.appendChild(im);const n=document.createElement('span');n.className='nm';n.textContent=c.name;t.appendChild(n);
     if(window.__unfold)window.__unfold(t,k);
+    const go=()=>{toggle(i,true,true);const y=rows[i].getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+    t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
     comp.appendChild(t);soft(im,c.lq);tiles.push({el:t,i});});
 
   const ICON={
