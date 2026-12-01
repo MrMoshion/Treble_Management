@@ -228,6 +228,10 @@ footer{background:var(--ink);color:var(--green-ink)}
 .pl .pp svg{width:14px;height:14px}
 .pl .who{min-width:0;flex:0 1 300px;display:flex;flex-direction:column;line-height:1.25}
 .pl .who b{font-weight:500;font-size:16px}
+.player.idle .pp,.player.idle .bar,.player.idle .t,.player.idle .sc,.player.idle .bk,.player.idle #pName{display:none}
+.player.idle .who span{font-size:16px;color:var(--green-ink)}
+.player.idle .pl{justify-content:center}
+.player.idle .who{flex:1 1 auto;align-items:center;text-align:center}
 .pl .who span{font-size:13px;color:var(--green-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl .bar{flex:1 1 200px;height:28px;display:flex;align-items:center;cursor:pointer;min-width:60px}
 .pl .track{position:relative;width:100%;height:3px;background:rgba(232,239,236,.25);border-radius:2px}
@@ -329,7 +333,7 @@ footer{background:var(--ink);color:var(--green-ink)}
   <div><b>Follow</b><a href="https://www.instagram.com/treble_management/" target="_blank" rel="noopener">Instagram</a></div>
 </div></footer>
 
-<div class="player" role="region" aria-label="Player"><div class="wrap pl">
+<div class="player idle" id="player" role="region" aria-label="Player"><div class="wrap pl">
   <button class="pp" id="pp" aria-label="Play"><svg id="ppIcon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
   <div class="who"><b id="pName"></b><span id="pTitle">Click a name to listen</span></div>
   <div class="bar" id="bar" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="track"><div class="fill" id="fill"></div></div></div>
@@ -451,7 +455,7 @@ const DATA=/*DATA*/;
   // SoundCloud: echte preview via de Widget API; waar die geblokkeerd is een stille weergave
   const api=document.createElement('script');api.src='https://w.soundcloud.com/player/api.js';api.onload=()=>{ready=true;};document.head.appendChild(api);
   function play(i){
-    const a=R[i];cur=i;setPlayer(a);
+    const a=R[i];cur=i;setPlayer(a);$('player').classList.remove('idle');
     if(!a.track){playing=false;dur=0;pos=0;$('pTitle').textContent='Preview coming soon';stopSim();if(widget&&ready)widget.pause();ui();return;}
     $('pTitle').textContent=a.title||'';dur=a.dur||0;pos=0;
     if(ready&&window.SC){
@@ -565,6 +569,6 @@ const DATA=/*DATA*/;
     document.addEventListener('pointerleave',()=>{lens.className='lens';});
   }
 
-  plate(0);setPlayer(R[0]);ui();
+  plate(0);ui();
 })();
 </script>
