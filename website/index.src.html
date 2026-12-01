@@ -41,14 +41,14 @@ nav .book{font-weight:500}
 @media (max-width:600px){nav{gap:0;font-size:15px}nav .hide{display:none}}
 
 /* titel met volumebalk-animatie */
-.title{display:grid;grid-template-columns:1.4fr 1fr;gap:24px 48px;align-items:end;padding-block:48px 36px}
+.title{display:grid;grid-template-columns:1.4fr 1fr;gap:24px 48px;align-items:start;padding-block:48px 36px}
 .vu{font-size:clamp(52px,9vw,148px);line-height:.94;letter-spacing:-.035em;font-weight:500;margin:0}
 .vu .ln{display:block;position:relative;width:max-content;max-width:100%}
 .vu .txt{display:inline-block}
 .vu .blk{position:absolute;left:0;right:0;top:10%;bottom:6%;pointer-events:none;clip-path:inset(0 100% 0 0)}
 .vu .blk.a{background:var(--green)}
 .vu .blk.b{background:var(--faint)}
-.title .intro{display:flex;flex-direction:column;gap:22px;max-width:30em;padding-bottom:10px}
+.title .intro{display:flex;flex-direction:column;gap:22px;max-width:30em;padding-top:14px}
 .title .intro p{margin:0;font-size:19px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .btn{font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
@@ -228,10 +228,8 @@ footer{background:var(--ink);color:var(--green-ink)}
 .pl .pp svg{width:14px;height:14px}
 .pl .who{min-width:0;flex:0 1 300px;display:flex;flex-direction:column;line-height:1.25}
 .pl .who b{font-weight:500;font-size:16px}
-.player.idle .pp,.player.idle .bar,.player.idle .t,.player.idle .sc,.player.idle .bk,.player.idle #pName{display:none}
-.player.idle .who span{font-size:16px;color:var(--green-ink)}
-.player.idle .pl{justify-content:center}
-.player.idle .who{flex:1 1 auto;align-items:center;text-align:center}
+.player.idle .sc,.player.idle #pTitle{display:none}
+.player.idle .bar{opacity:.5;cursor:default}
 .pl .who span{font-size:13px;color:var(--green-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl .bar{flex:1 1 200px;height:28px;display:flex;align-items:center;cursor:pointer;min-width:60px}
 .pl .track{position:relative;width:100%;height:3px;background:rgba(232,239,236,.25);border-radius:2px}
@@ -335,11 +333,11 @@ footer{background:var(--ink);color:var(--green-ink)}
 
 <div class="player idle" id="player" role="region" aria-label="Player"><div class="wrap pl">
   <button class="pp" id="pp" aria-label="Play"><svg id="ppIcon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
-  <div class="who"><b id="pName"></b><span id="pTitle">Click a name to listen</span></div>
+  <div class="who"><b id="pName">Select an artist to listen</b><span id="pTitle"></span></div>
   <div class="bar" id="bar" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="track"><div class="fill" id="fill"></div></div></div>
   <span class="t" id="time">0:00 / 0:00</span>
   <a class="sc" id="scLink" href="#" target="_blank" rel="noopener">SoundCloud</a>
-  <a class="btn bk" id="bk" href="#book">Book</a>
+  <a class="btn bk" id="bk" href="#book">Book an artist</a>
 </div></div>
 
 <div class="lens" id="lens" aria-hidden="true"><div class="dot" id="dot"></div></div>
@@ -473,7 +471,7 @@ const DATA=/*DATA*/;
   function startSim(){stopSim();sim=setInterval(()=>{pos+=1000;if(pos>=dur){pos=dur;playing=false;stopSim();}ui();},1000)}
   function stopSim(){clearInterval(sim);sim=null}
   $('pp').addEventListener('click',()=>{
-    if(cur<0){toggle(0,true);play(0);return}
+    if(cur<0){const y=$('list').getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
     togglePlayback();});
   function seek(p){pos=p;if(widget&&ready)widget.seekTo(pos);ui();}
   $('bar').addEventListener('click',e=>{if(!dur)return;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur);});
@@ -569,6 +567,6 @@ const DATA=/*DATA*/;
     document.addEventListener('pointerleave',()=>{lens.className='lens';});
   }
 
-  plate(0);ui();
+  plate(0);ui();if(narrow())$('bk').textContent='Book';
 })();
 </script>
