@@ -60,6 +60,7 @@ nav .book{font-weight:500}
 @media (max-width:820px){.title{grid-template-columns:1fr}}
 
 /* compositie van het hele rooster */
+.fair{margin:14px 0 0;font-size:15px;color:var(--mute)}
 .comp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(8,clamp(34px,5.2vw,86px));gap:8px}
 .tile{all:unset;position:relative;overflow:hidden;background-color:var(--green);background-size:cover;background-position:center}
 .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
@@ -280,6 +281,7 @@ footer{background:var(--ink);color:var(--green-ink)}
 
   <section class="wrap" aria-label="The roster">
     <div class="comp" id="comp"></div>
+    <p class="fair">The roster appears in a new random order on every visit, so no artist is ever put first.</p>
   </section>
 
   <section class="wrap contents" id="contents">
@@ -380,7 +382,14 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
 
   // compositie
   const comp=$('comp');const tiles=[];
-  DATA.comp.forEach((c,k)=>{const i=idx(c.name);const t=document.createElement('div');t.className='tile t'+k;t.dataset.lens='';t.setAttribute('role','img');
+  // willekeurige volgorde bij elk bezoek: niemand wordt voorgetrokken
+  const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;};
+  const wide=DATA.comp.find(c=>c.img.indexOf('img/s_')===0);
+  const order=shuffle(R.map(r=>r.name));
+  const compList=order.map((name,k)=>{const r=R[idx(name)];
+    if(k===0&&wide&&wide.name===name)return wide;
+    return {name:name,img:r.img,lq:r.lq,focus:r.focus};});
+  compList.forEach((c,k)=>{const i=idx(c.name);const t=document.createElement('div');t.className='tile t'+k;t.dataset.lens='';t.setAttribute('role','img');
     t.setAttribute('aria-label',c.name);
     const im=new Image();im.src=c.img;im.alt='';im.style.objectPosition=c.focus||'50% 30%';im.decoding='async';
     t.appendChild(im);const n=document.createElement('span');n.className='nm';n.textContent=c.name;t.appendChild(n);
@@ -478,7 +487,7 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
   function seek(p){pos=p;if(widget&&ready)widget.seekTo(pos);ui();}
   $('bar').addEventListener('click',e=>{if(!dur)return;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur);});
   $('bar').addEventListener('keydown',e=>{if(!dur)return;if(e.key==='ArrowRight')seek(Math.min(dur,pos+30000));else if(e.key==='ArrowLeft')seek(Math.max(0,pos-30000));else return;e.preventDefault();});
-  $('listenFirst').addEventListener('click',()=>{$('contents').scrollIntoView();toggle(0,true);play(0);});
+  $('listenFirst').addEventListener('click',()=>{const k=Math.floor(Math.random()*R.length),j=R[k].track?k:R.findIndex(x=>x.track);$('contents').scrollIntoView();toggle(j,true);play(j);});
 
   // artiest kiezen in het formulier, met foto
   const pick=$('fPick'),dd=$('dd'),bph=$('bph'),mark=$('mark');
@@ -569,7 +578,7 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
     document.addEventListener('pointerleave',()=>{lens.className='lens';});
   }
 
-  plate(0);ui();if(narrow())$('bk').textContent='Book';
+  plate(Math.floor(Math.random()*R.length));rows.forEach(r=>r.classList.remove('on'));ui();if(narrow())$('bk').textContent='Book';
 })();
 </script>
 
