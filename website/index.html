@@ -276,7 +276,7 @@ footer{background:var(--ink);color:var(--green-ink)}
     <div class="intro">
       <p>Artist management and bookings from Amsterdam. Our approach goes beyond career management: we focus on personal development and authenticity, so artists can thrive both on and off the stage. Every collaboration is tailored to the individual.</p>
       <div class="ctas">
-        <button class="btn dark" type="button" id="listenFirst"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Listen to the roster</button>
+        <button class="btn dark" type="button" id="listenFirst">Explore the roster</button>
         <a class="btn line" href="#book">Book an artist</a>
       </div>
     </div>
@@ -491,7 +491,7 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
   function seek(p){pos=p;if(widget&&ready)widget.seekTo(pos);ui();}
   $('bar').addEventListener('click',e=>{if(!dur)return;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur);});
   $('bar').addEventListener('keydown',e=>{if(!dur)return;if(e.key==='ArrowRight')seek(Math.min(dur,pos+30000));else if(e.key==='ArrowLeft')seek(Math.max(0,pos-30000));else return;e.preventDefault();});
-  $('listenFirst').addEventListener('click',()=>{const k=Math.floor(Math.random()*R.length),j=R[k].track?k:R.findIndex(x=>x.track);$('contents').scrollIntoView();toggle(j,true);play(j);});
+  $('listenFirst').addEventListener('click',()=>{const y=$('list').getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 
   // artiest kiezen in het formulier, met foto
   const pick=$('fPick'),dd=$('dd'),bph=$('bph'),mark=$('mark');
