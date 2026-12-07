@@ -234,7 +234,7 @@ footer{background:var(--ink);color:var(--green-ink)}
 .pl .pp svg{width:14px;height:14px}
 .pl .who{min-width:0;flex:0 1 300px;display:flex;flex-direction:column;line-height:1.25}
 .pl .who b{font-weight:500;font-size:16px}
-.player.idle .sc,.player.idle #pTitle{display:none}
+.player.idle .sc,.player.idle #pTitle,.player.idle .bk{display:none}
 .player.idle .bar{opacity:.5;cursor:default}
 .pl .who span{font-size:13px;color:var(--green-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl .bar{flex:1 1 200px;height:28px;display:flex;align-items:center;cursor:pointer;min-width:60px}
@@ -275,10 +275,6 @@ footer{background:var(--ink);color:var(--green-ink)}
     </h1>
     <div class="intro">
       <p>Artist management and bookings from Amsterdam. Our approach goes beyond career management: we focus on personal development and authenticity, so artists can thrive both on and off the stage. Every collaboration is tailored to the individual.</p>
-      <div class="ctas">
-        <button class="btn dark" type="button" id="listenFirst">Explore the roster</button>
-        <a class="btn line" href="#book">Book an artist</a>
-      </div>
     </div>
   </section>
 
@@ -491,7 +487,6 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
   function seek(p){pos=p;if(widget&&ready)widget.seekTo(pos);ui();}
   $('bar').addEventListener('click',e=>{if(!dur)return;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur);});
   $('bar').addEventListener('keydown',e=>{if(!dur)return;if(e.key==='ArrowRight')seek(Math.min(dur,pos+30000));else if(e.key==='ArrowLeft')seek(Math.max(0,pos-30000));else return;e.preventDefault();});
-  $('listenFirst').addEventListener('click',()=>{const y=$('list').getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 
   // artiest kiezen in het formulier, met foto
   const pick=$('fPick'),dd=$('dd'),bph=$('bph'),mark=$('mark');
