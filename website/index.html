@@ -109,6 +109,7 @@ nav .book{font-weight:500}
 
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
 .fold.open{grid-template-rows:1fr}
+.list.jump .fold:not(.open){transition:none}
 .fold>div{overflow:hidden;min-height:0}
 .bio{padding:14px 0 30px 52px;display:flex;flex-direction:column;gap:14px;max-width:38em}
 .bio p{margin:0;font-size:17px;line-height:1.55}
@@ -396,7 +397,7 @@ const DATA={"roster": [{"name": "Children of Valis", "img": "img/children-of-val
     const im=new Image();im.src=c.img;im.alt='';im.style.objectPosition=c.focus||'50% 30%';im.decoding='async';
     t.appendChild(im);const n=document.createElement('span');n.className='nm';n.textContent=c.name;t.appendChild(n);
     if(window.__unfold)window.__unfold(t,k);
-    const go=()=>{toggle(i,true,true);const y=rows[i].getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+    const go=()=>{list.classList.add('jump');toggle(i,true,true);void list.offsetHeight;const y=rows[i].getBoundingClientRect().top+scrollY-120;requestAnimationFrame(()=>list.classList.remove('jump'));scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
     t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
     comp.appendChild(t);soft(im,c.lq);tiles.push({el:t,i});});
 
